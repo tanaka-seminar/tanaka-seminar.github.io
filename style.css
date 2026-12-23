@@ -1,0 +1,154 @@
+:root{
+  --blue:#101a78; --deep:#090e46; --paper:#eef0ff; --sub:#c6cdff;
+  --ink:#10174f; --scan:#4dffe1; --hot:#ff5d8f; --pad:clamp(20px,4.5vw,72px);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--blue);color:#fff;font:500 16px/1.95 "Hiragino Sans","Yu Gothic Medium","Yu Gothic","Meiryo",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+p{text-wrap:pretty}
+figure{min-width:0}
+a{color:inherit}
+h1,h2,h3,.btn,nav a,.win strong{font-family:"Zen Kaku Gothic New","Hiragino Sans","Meiryo",sans-serif}
+h1,h2,h3{font-weight:900;line-height:1.35;text-wrap:balance}
+h2{font-size:clamp(34px,4.4vw,56px);margin-bottom:28px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:20;background:#fff;color:var(--ink);padding:8px 14px}
+
+.header{position:sticky;top:0;z-index:10;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);background:var(--deep)}
+.logo img{width:104px}
+nav{display:flex;gap:clamp(18px,2.6vw,40px)}
+nav a{text-decoration:none;font-weight:700;font-size:15px;padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--scan)}
+.menu-btn{display:none}
+
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:24px;padding:24px var(--pad) 40px;min-height:calc(100svh - 72px);max-width:1600px;margin:auto}
+.hero h1{font-size:clamp(38px,4.9vw,72px);line-height:1.3}
+.hero h1 span{display:block;white-space:nowrap}
+.hero-text>p{margin-top:24px;max-width:28em;color:var(--sub)}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.btn{display:inline-block;background:var(--scan);color:var(--deep);font-weight:900;text-decoration:none;padding:14px 28px;border:2px solid var(--scan)}
+.btn:hover{background:#fff;border-color:#fff}
+.btn.ghost{background:none;color:#fff;border-color:#fff}
+.btn.ghost:hover{background:#fff;color:var(--deep)}
+
+.stage{position:relative;min-width:0}
+#cloud{display:block;width:100%;height:min(70vh,700px);min-height:360px;touch-action:pan-y;cursor:grab}
+#cloud:active{cursor:grabbing}
+.fallback{display:none}
+html:not(.js) #cloud,html:not(.js) .picker,html:not(.js) .note{display:none}
+html:not(.js) .fallback{display:block;margin:auto}
+html:not(.js) .menu-btn{display:none}
+.no-gl #cloud,.no-gl .picker,.no-gl .note{display:none}
+.no-gl .fallback{display:block;margin:auto}
+.picker{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.picker button{font:700 14px "Zen Kaku Gothic New",sans-serif;color:#fff;background:none;border:1px solid #7f8cf0;padding:9px 16px;cursor:pointer}
+.picker button[data-scene][aria-pressed=true]{background:#fff;color:var(--deep);border-color:#fff}
+.picker .pause{border-style:dashed}
+.note{font-size:12px;color:var(--sub);text-align:center;margin-top:10px}
+
+.results{background:var(--deep);padding:96px var(--pad)}
+.results>*,.groups>*{max-width:1320px;margin-left:auto;margin-right:auto}
+.win{background:var(--scan);color:var(--deep);padding:clamp(28px,5vw,64px);margin-bottom:56px}
+.win>div{display:grid;grid-template-columns:auto 1fr;column-gap:clamp(24px,5vw,72px);align-items:end}
+.win .year{grid-column:1/-1}
+.win h3{grid-column:1;grid-row:2/span 2}
+.win h3+p{grid-column:2;grid-row:2;align-self:end}
+.win .source{grid-column:2;grid-row:3;justify-self:start;align-self:start;margin-bottom:28px}
+.win h3{font-size:clamp(28px,4vw,48px)}
+.win strong{display:block;font-size:clamp(96px,19vw,240px);line-height:1.1;letter-spacing:.02em}
+.win p{max-width:34em;font-weight:700}
+.year{font:600 18px "Chakra Petch",sans-serif}
+.source{display:inline-block;margin-top:12px;font-size:14px;font-weight:700;text-underline-offset:4px}
+.prize{display:grid;grid-template-columns:1fr 1fr;gap:24px 40px;margin-bottom:56px}
+.prize-head{grid-column:1/-1}
+.prize h3,.expo h3{font-size:clamp(20px,2.4vw,30px);margin:4px 0 8px}
+.prize img{width:100%;aspect-ratio:3/2;object-fit:cover}
+figcaption{font-size:13px;color:var(--sub);margin-top:8px}
+.expo{display:grid;grid-template-columns:180px 1fr;gap:8px 40px;border-top:2px solid #5563d6;padding-top:28px}
+.results .prize p:not(.year),.expo div p{color:var(--sub)}
+.results .year{color:var(--scan)}
+.results .win .year{color:var(--deep)}
+
+.groups{background:var(--paper);color:var(--ink);padding:96px var(--pad)}
+.intro{margin-top:-14px;margin-bottom:36px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:24px}
+.card{grid-column:span 2;background:#fff;display:flex;flex-direction:column}
+.card.wide{grid-column:span 3}
+.shot{aspect-ratio:4/3;overflow:hidden;background:#dfe3ff}
+.wide .shot{aspect-ratio:16/9}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.shot img.face{object-fit:contain;background:#c9c8cd}
+.card:hover .shot img.face{transform:none}
+.card:hover .shot img{transform:scale(1.04)}
+.body{padding:22px 24px 28px}
+.body h3{font-size:22px;margin-bottom:8px}
+.body p{font-size:14.5px;line-height:1.9;color:#333b72;overflow-wrap:anywhere}
+/* 画面写真がまだ無い班の図形 */
+.art{position:relative;background:var(--blue)}
+.art i{position:absolute;display:block}
+.gravity i{width:16%;aspect-ratio:1;background:var(--scan)}
+.gravity i:nth-child(1){left:10%;bottom:12%;width:80%;aspect-ratio:auto;height:6px;background:#fff}
+.gravity i:nth-child(2){left:18%;bottom:14%}
+.gravity i:nth-child(3){left:36%;bottom:30%;background:var(--hot);rotate:18deg}
+.gravity i:nth-child(4){left:54%;bottom:48%;rotate:42deg}
+.gravity i:nth-child(5){left:70%;top:8%;border-radius:50%;background:#fff}
+.card.slim{grid-column:1/-1}
+.slim .body{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline;padding-block:20px}
+.slim h3{margin:0}
+
+.about{display:grid;grid-template-columns:5fr 7fr;gap:40px 56px;padding:96px var(--pad);max-width:1464px;margin:auto;align-items:start}
+.about-text p{color:var(--sub);margin-bottom:18px}
+.lab{width:100%}
+.teacher{grid-column:1/-1;border-top:2px solid #5563d6;padding-top:28px}
+.teacher h3{font-size:24px;margin-bottom:8px}
+.teacher p{max-width:40em;color:var(--sub)}
+
+.join{background:var(--hot);color:var(--deep);padding:96px var(--pad);text-align:center}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:900px;margin:0 auto 32px;text-align:left}
+.who div{background:#fff;padding:28px}
+.who h3{font-size:19px;margin-bottom:6px}
+.join>p{font-weight:700;margin-bottom:24px}
+.join .btn{background:var(--deep);border-color:var(--deep);color:#fff}
+.join .btn:hover{background:#fff;color:var(--deep);border-color:#fff}
+
+footer{background:var(--deep);padding:56px var(--pad) 40px;display:grid;gap:10px;justify-items:center;text-align:center;font-size:14px}
+footer img{width:180px}
+
+@media (max-width:1000px){
+  .hero{grid-template-columns:1fr;padding-top:32px}
+  .card,.card.wide{grid-column:span 3}
+  .about{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  body{font-size:15px}
+  .header{height:64px}
+  html{scroll-padding-top:68px}
+  .logo img{width:88px}
+  .menu-btn{display:grid;gap:6px;width:44px;height:44px;place-content:center;background:none;border:0;cursor:pointer}
+  .menu-btn span{width:28px;height:3px;background:#fff;transition:.25s}
+  .menu-btn[aria-expanded=true] span:nth-child(1){transform:translateY(9px) rotate(45deg)}
+  .menu-btn[aria-expanded=true] span:nth-child(2){opacity:0}
+  .menu-btn[aria-expanded=true] span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+  .js nav{position:absolute;top:100%;left:0;right:0;display:none;flex-direction:column;gap:0;background:var(--deep);padding:4px var(--pad) 20px}
+  .js nav.open{display:flex}
+  nav a{padding:14px 0;font-size:17px}
+  html:not(.js) .header{position:static;height:auto;flex-wrap:wrap;padding-block:12px}
+  .hero{display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:0;padding-top:24px}
+  .hero-text{display:contents}
+  .stage{order:1;margin:4px 0 16px}
+  .hero-text>p{order:2;margin-top:0}
+  .actions{order:3;margin-top:24px}
+  #cloud{height:300px;min-height:0}
+  .picker{display:grid;grid-template-columns:repeat(2,1fr)}
+  .picker .pause{grid-column:1/-1}
+  .prize,.who,.expo,.win>div{grid-template-columns:1fr}
+  .win h3,.win h3+p,.win .source{grid-column:1;grid-row:auto}
+  .card,.card.wide{grid-column:1/-1}
+  .shot,.wide .shot{aspect-ratio:4/3}
+  .results,.groups,.about,.join{padding-top:64px;padding-bottom:64px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
